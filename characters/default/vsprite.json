@@ -1,0 +1,147 @@
+{
+  "name": "Default Character",
+  "version": "1.0",
+  "canvas": {
+    "width": 800,
+    "height": 800
+  },
+  "layers": [
+    {
+      "id": "body_base",
+      "file": "layers/body/Body_base.png",
+      "blendMode": "normal",
+      "zIndex": 1,
+      "visible": true,
+      "colourable": true,
+      "colourGroup": "outfit"
+    },
+    {
+      "id": "body_outline",
+      "file": "layers/body/Body_outline.png",
+      "blendMode": "normal",
+      "zIndex": 2,
+      "visible": true,
+      "colourable": false
+    },
+    {
+      "id": "face_base",
+      "file": "layers/face/Face_base.png",
+      "blendMode": "normal",
+      "zIndex": 6,
+      "visible": true,
+      "colourable": true,
+      "colourGroup": "skin"
+    },
+    {
+      "id": "face_outline",
+      "file": "layers/face/Face_outline.png",
+      "blendMode": "normal",
+      "zIndex": 6.5,
+      "visible": true,
+      "colourable": false
+    },
+    {
+      "id": "eyes_open",
+      "file": "layers/face/Eyes_open.png",
+      "blendMode": "normal",
+      "zIndex": 7,
+      "visible": true,
+      "colourable": false,
+      "stateGroup": "eyes",
+      "state": "open"
+    },
+    {
+      "id": "eyes_blink",
+      "file": "layers/face/Eyes_closed.png",
+      "blendMode": "normal",
+      "zIndex": 7,
+      "visible": false,
+      "colourable": false,
+      "stateGroup": "eyes",
+      "state": "blink"
+    },
+    {
+      "id": "mouth_closed",
+      "file": "layers/face/Mouth_closed.png",
+      "blendMode": "normal",
+      "zIndex": 8,
+      "visible": true,
+      "colourable": false,
+      "stateGroup": "mouth",
+      "state": "closed"
+    },
+    {
+      "id": "mouth_open",
+      "file": "layers/face/Mouth_open.png",
+      "blendMode": "normal",
+      "zIndex": 8,
+      "visible": false,
+      "colourable": false,
+      "stateGroup": "mouth",
+      "state": "talking"
+    },
+    {
+      "id": "hair_front",
+      "file": "layers/hair/Hair_base.png",
+      "blendMode": "normal",
+      "zIndex": 9,
+      "visible": true,
+      "colourable": true,
+      "colourGroup": "hair"
+    },
+    {
+      "id": "hair_outline",
+      "file": "layers/hair/Hair_outline.png",
+      "blendMode": "normal",
+      "zIndex": 10,
+      "visible": true,
+      "colourable": false
+    }
+  ],
+  "animations": {
+    "idle_breathe": {
+      "target": "root",
+      "type": "oscillate",
+      "property": "scaleY",
+      "from": 1.0,
+      "to": 1.008,
+      "duration": 2800,
+      "easing": "sinusoidal"
+    },
+    "idle_sway": {
+      "target": "root",
+      "type": "oscillate",
+      "property": "rotation",
+      "from": -0.008,
+      "to": 0.008,
+      "duration": 4000,
+      "easing": "sinusoidal"
+    },
+    "talking_bounce": {
+      "target": "root",
+      "type": "oscillate",
+      "property": "y",
+      "from": 0,
+      "to": -3,
+      "duration": 180,
+      "easing": "linear"
+    }
+  },
+  "redeemEffects": {
+    "shake": {
+      "description": "Character shakes rapidly",
+      "duration": 800,
+      "type": "shake"
+    },
+    "bounce": {
+      "description": "Big bounce animation",
+      "duration": 600,
+      "type": "bounce"
+    },
+    "spin": {
+      "description": "Full rotation",
+      "duration": 500,
+      "type": "spin"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>V-Sprite Editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>V-Sprite</h1>
+        <button id="openModelBtn" class="btn btn-primary">Open Model Window</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="character">Character</button>
+      <button class="tab-btn" data-tab="redeems">Redeems</button>
+      <button class="tab-btn" data-tab="audio">Audio</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Character Tab -->
+      <div class="tab-pane active" id="character">
+        <div class="section">
+          <h2>Skin Tone</h2>
+          <div class="colour-presets" id="skinPresets"></div>
+          <input type="color" id="skinColourPicker" title="Custom skin tone">
+        </div>
+
+        <div class="section">
+          <h2>Hair Colour</h2>
+          <div class="colour-presets" id="hairPresets"></div>
+          <input type="color" id="hairColourPicker" title="Custom hair colour">
+        </div>
+
+        <div class="section">
+          <h2>Outfit</h2>
+          <div class="colour-presets" id="outfitPresets"></div>
+          <input type="color" id="outfitColourPicker" title="Custom outfit colour">
+        </div>
+      </div>
+
+      <!-- Redeems Tab -->
+      <div class="tab-pane" id="redeems">
+        <div class="section">
+          <h2>Channel Point Redeems</h2>
+          <p class="subtitle">Connect to Twitch to see redeems.</p>
+          <div id="redeemsList" class="redeems-list"></div>
+        </div>
+      </div>
+
+      <!-- Audio Tab -->
+      <div class="tab-pane" id="audio">
+        <div class="section">
+          <h2>Microphone</h2>
+          <select id="microphoneSelect">
+            <option>Default device</option>
+          </select>
+        </div>
+
+        <div class="section">
+          <h2>Voice Threshold</h2>
+          <input type="range" id="thresholdSlider" min="0" max="0.1" step="0.001" value="0.015">
+          <span id="thresholdValue">0.015</span>
+          <canvas id="waveformCanvas" width="300" height="100"></canvas>
+        </div>
+
+        <div class="section">
+          <h2>Release Delay</h2>
+          <input type="range" id="releaseDelaySlider" min="50" max="500" step="10" value="120">
+          <span id="releaseDelayValue">120ms</span>
+        </div>
+
+        <button id="testAudioBtn" class="btn">Test Audio</button>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="tab-pane" id="settings">
+        <div class="section">
+          <h2>Twitch</h2>
+          <button id="twitchConnectBtn" class="btn">Connect Twitch</button>
+          <p id="twitchStatus">Not connected</p>
+        </div>
+
+        <div class="section">
+          <h2>Character Folder</h2>
+          <input type="text" id="characterPath" readonly>
+          <button id="browseCharacterBtn" class="btn">Browse</button>
+        </div>
+
+        <div class="section">
+          <h2>Model Window</h2>
+          <label>
+            Width:
+            <input type="number" id="windowWidth" value="800" min="400">
+          </label>
+          <label>
+            Height:
+            <input type="number" id="windowHeight" value="800" min="400">
+          </label>
+          <button id="applyWindowSizeBtn" class="btn">Apply Size</button>
+        </div>
+
+        <div class="section">
+          <h2>Always on Top</h2>
+          <label>
+            <input type="checkbox" id="alwaysOnTopToggle" checked>
+            Keep model window always on top
+          </label>
+        </div>
+
+        <div class="section">
+          <h2>Background</h2>
+          <label>
+            <input type="checkbox" id="backgroundTransparentToggle">
+            Transparent Background
+          </label>
+        </div>
+
+        <div class="section">
+          <h2>OBS Setup</h2>
+          <p>
+            In OBS, add a <strong>Window Capture</strong> source:<br>
+            1. Create new source → Window Capture<br>
+            2. Select "V-Sprite Model" window<br>
+            3. Enable "Allow Transparency"
+          </p>
+        </div>
+
+        <button id="resetBtn" class="btn btn-danger">Reset to Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="editor.js"></script>
+</body>
+</html>
